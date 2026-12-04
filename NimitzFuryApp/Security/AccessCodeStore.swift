@@ -13,8 +13,8 @@ enum AccessCodeStore {
     static func load() -> String? {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
-            kSecService as String: service,
-            kSecAccount as String: account,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account,
             kSecReturnData as String: true,
             kSecMatchLimit as String: kSecMatchLimitOne,
         ]
@@ -30,8 +30,8 @@ enum AccessCodeStore {
         delete()
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
-            kSecService as String: service,
-            kSecAccount as String: account,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account,
             kSecValueData as String: Data(code.utf8),
             kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
         ]
@@ -41,8 +41,8 @@ enum AccessCodeStore {
     static func delete() {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
-            kSecService as String: service,
-            kSecAccount as String: account,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account,
         ]
         SecItemDelete(query as CFDictionary)
     }
