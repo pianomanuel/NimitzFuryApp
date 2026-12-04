@@ -71,7 +71,7 @@
 				NF0000000000000000000021,
 				NF000000000000000000000C,
 				NF000000000000000000000D
-			); name = NimitzFuryApp; path = NimitzFuryApp; sourceTree = "<group>"; };
+			); name = NimitzFuryApp; sourceTree = "<group>"; };
 		NF0000000000000000000024 = {isa = PBXGroup; children = (
 				NF0000000000000000000022,
 				NF0000000000000000000023
