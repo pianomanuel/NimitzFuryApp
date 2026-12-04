@@ -237,6 +237,27 @@ do {
           && events.contains("session.lockout")
           && events.contains("session.lock"))
     check("Session log chain verifies", log.verify())
+
+    // The failure streak survives lockout expiry, so the next lockout doubles
+    // (base 30s, then 60s) instead of starting over at the base interval.
+    var backoffClock = Date(timeIntervalSince1970: 1_700_000_000)
+    let backoff = LockSession(secret: rfcSeed, now: { backoffClock },
+                              maxFailures: 3, baseLockout: 30)
+    _ = backoff.unlock(code: wrongCode(at: backoffClock))
+    _ = backoff.unlock(code: wrongCode(at: backoffClock))
+    _ = backoff.unlock(code: wrongCode(at: backoffClock))
+    checkEqual("Backoff baseline lockout", backoff.state, .lockedOut)
+    backoffClock.addTimeInterval(31)
+    let secondLockoutStart = backoffClock
+    check("One failure after expiry locks out again",
+          !backoff.unlock(code: wrongCode(at: backoffClock)) && backoff.state == .lockedOut)
+    backoffClock = secondLockoutStart.addingTimeInterval(31)
+    check("Doubled lockout still holds past the base interval",
+          !backoff.unlock(code: TOTP.code(secret: rfcSeed, at: backoffClock))
+          && backoff.state == .lockedOut)
+    backoffClock = secondLockoutStart.addingTimeInterval(61)
+    check("Doubled lockout accepts the right code once it expires",
+          backoff.unlock(code: TOTP.code(secret: rfcSeed, at: backoffClock)))
 } catch {
     check("LockSession suite threw: \(error)", false)
 }

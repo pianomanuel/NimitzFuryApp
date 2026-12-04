@@ -3,9 +3,9 @@ import Combine
 import Foundation
 
 /// Plays Secret Room tracks. If a real MP3 named "<bundleStem>.mp3" is bundled
-/// (drop the 15 real recordings into AudioAssets/ and rebuild), it plays that.
-/// Otherwise it plays silent placeholder audio (a generated 2s silent WAV,
-/// looped) while a timer drives the track's displayed duration.
+/// inside the AudioAssets folder reference (falling back to the bundle root),
+/// it plays that once. Otherwise it plays silent placeholder audio (a generated
+/// 2s silent WAV, looped) while a timer drives the track's displayed duration.
 /// No real MP3s are embedded in this project.
 final class SecretRoomAudioPlayer: ObservableObject {
     @Published var playingTrackID: UUID?
@@ -36,10 +36,23 @@ final class SecretRoomAudioPlayer: ObservableObject {
         isRealRecording = false
     }
 
+    /// Folder references keep their directory in the app bundle. Also accept
+    /// a flattened copy at the bundle root.
+    private func bundledRecordingURL(stem: String) -> URL? {
+        if let inFolder = Bundle.main.url(
+            forResource: stem,
+            withExtension: "mp3",
+            subdirectory: "AudioAssets"
+        ) {
+            return inFolder
+        }
+        return Bundle.main.url(forResource: stem, withExtension: "mp3")
+    }
+
     private func play(_ track: SecretTrack) {
         stop()
         let url: URL?
-        if let real = Bundle.main.url(forResource: track.bundleStem, withExtension: "mp3") {
+        if let real = bundledRecordingURL(stem: track.bundleStem) {
             url = real
             isRealRecording = true
         } else {
@@ -51,7 +64,7 @@ final class SecretRoomAudioPlayer: ObservableObject {
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
             try AVAudioSession.sharedInstance().setActive(true)
             player = try AVAudioPlayer(contentsOf: url)
-            player?.numberOfLoops = -1
+            player?.numberOfLoops = isRealRecording ? 0 : -1
             player?.play()
             playingTrackID = track.id
             trackDuration = track.duration

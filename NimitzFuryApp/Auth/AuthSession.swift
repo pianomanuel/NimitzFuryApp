@@ -26,14 +26,18 @@ final class AppleSignInHandler: NSObject, ObservableObject {
     @Published var errorMessage: String?
     var onSuccess: ((String) -> Void)?
 
+    /// Retained until the sheet finishes. Releasing the controller when
+    /// `start()` returns dismisses Sign in with Apple immediately.
+    private var authorizationController: ASAuthorizationController?
+
     func start() {
         errorMessage = nil
         let request = ASAuthorizationAppleIDProvider().createRequest()
         request.requestedScopes = [.fullName]
-        let controller = ASAuthorizationController(authorizationRequests: [request])
-        controller.delegate = self
-        controller.presentationContextProvider = self
-        controller.performRequests()
+        authorizationController = ASAuthorizationController(authorizationRequests: [request])
+        authorizationController?.delegate = self
+        authorizationController?.presentationContextProvider = self
+        authorizationController?.performRequests()
     }
 }
 
@@ -42,6 +46,9 @@ extension AppleSignInHandler: ASAuthorizationControllerDelegate {
         controller: ASAuthorizationController,
         didCompleteWithAuthorization authorization: ASAuthorization
     ) {
+        if authorizationController === controller {
+            authorizationController = nil
+        }
         var name = "Robert"
         if let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
            let fullName = credential.fullName {
@@ -55,6 +62,9 @@ extension AppleSignInHandler: ASAuthorizationControllerDelegate {
         controller: ASAuthorizationController,
         didCompleteWithError error: Error
     ) {
+        if authorizationController === controller {
+            authorizationController = nil
+        }
         errorMessage = error.localizedDescription
     }
 }

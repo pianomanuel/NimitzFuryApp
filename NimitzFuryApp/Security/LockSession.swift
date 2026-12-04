@@ -56,7 +56,8 @@ final class LockSession {
                 return false
             }
             lockoutUntil = nil
-            consecutiveFailures = 0
+            // Leave consecutiveFailures intact so the next lockout's backoff
+            // keeps doubling. Only a successful unlock clears the streak.
             state = .locked
         }
         if TOTP.verify(code: code, secret: secret, at: t, window: 1) {
