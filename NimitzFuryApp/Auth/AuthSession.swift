@@ -7,6 +7,7 @@ import Foundation
 final class AuthSession: ObservableObject {
     @Published var isSignedIn = false
     @Published var displayName = "Robert"
+    @Published var showBridge = false
 
     func signInDemo(name: String) {
         displayName = name
