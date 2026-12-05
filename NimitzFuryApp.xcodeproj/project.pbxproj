@@ -15,6 +15,8 @@
 		NF0000000000000000000017 = {isa = PBXBuildFile; fileRef = NF0000000000000000000009; };
 		NF0000000000000000000018 = {isa = PBXBuildFile; fileRef = NF000000000000000000000A; };
 		NF0000000000000000000019 = {isa = PBXBuildFile; fileRef = NF000000000000000000000B; };
+		NF0000000000000000000040 = {isa = PBXBuildFile; fileRef = NF000000000000000000003F; };
+		NF0000000000000000000042 = {isa = PBXBuildFile; fileRef = NF0000000000000000000041; };
 		NF000000000000000000001A = {isa = PBXBuildFile; fileRef = NF000000000000000000000C; };
 		NF000000000000000000001B = {isa = PBXBuildFile; fileRef = NF000000000000000000000D; };
 		NF000000000000000000001C = {isa = PBXBuildFile; fileRef = NF000000000000000000000E; };
@@ -38,6 +40,8 @@
 		NF0000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Views/LoginView.swift; sourceTree = "<group>"; };
 		NF0000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Views/BridgeView.swift; sourceTree = "<group>"; };
 		NF000000000000000000000A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Views/SecretRoomView.swift; sourceTree = "<group>"; };
+		NF000000000000000000003F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Views/SlantedBridge.swift; sourceTree = "<group>"; };
+		NF0000000000000000000041 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Views/MemoryBoxView.swift; sourceTree = "<group>"; };
 		NF000000000000000000000B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Audio/PlaceholderAudio.swift; sourceTree = "<group>"; };
 		NF000000000000000000000C = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = NimitzFuryApp/Assets.xcassets; sourceTree = "<group>"; };
 		NF000000000000000000000D = {isa = PBXFileReference; lastKnownFileType = folder; path = NimitzFuryApp/AudioAssets; sourceTree = "<group>"; };
@@ -68,7 +72,9 @@
 		NF0000000000000000000020 = {isa = PBXGroup; children = (
 				NF0000000000000000000008,
 				NF0000000000000000000009,
-				NF000000000000000000000A
+				NF000000000000000000000A,
+				NF000000000000000000003F,
+				NF0000000000000000000041
 			); name = Views; sourceTree = "<group>"; };
 		NF0000000000000000000021 = {isa = PBXGroup; children = (
 				NF000000000000000000000B
@@ -132,6 +138,8 @@
 				NF0000000000000000000017,
 				NF0000000000000000000018,
 				NF0000000000000000000019,
+				NF0000000000000000000040,
+				NF0000000000000000000042,
 				NF0000000000000000000038,
 				NF0000000000000000000039,
 				NF000000000000000000003A,

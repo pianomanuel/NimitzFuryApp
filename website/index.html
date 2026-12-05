@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>USS-NIMITZ-FURY — Memory Box</title>
+  <link rel="stylesheet" href="bridge.css">
+  <link rel="stylesheet" href="memory.css">
+</head>
+<body>
+  <header class="mast">
+    <p class="kicker">iOS 17 only · slow teaser</p>
+    <h1>Memory Box</h1>
+    <p class="lede">A quiet start. Memories appear only if you ask for them. This is not medical care.</p>
+  </header>
+
+  <main>
+    <section id="age" class="panel">
+      <h2>Before you come aboard</h2>
+      <p>The ship’s private recordings are for adults. This check is your own statement. It is not a government ID check, and it does not claim to satisfy every state rule by itself.</p>
+      <label class="check"><input id="age-box" type="checkbox"> I am 18 or older.</label>
+      <p><a href="legal.html">Read the draft copyright, trademark, and age notice</a></p>
+      <button id="age-next" type="button" disabled>Continue to sign-in</button>
+    </section>
+
+    <section id="login" class="panel" hidden>
+      <h2>Sign in</h2>
+      <p>The iOS app uses Sign in with Apple, or the marked Google demo. No password is stored here.</p>
+      <button id="login-next" type="button">Continue as a signed-in guest</button>
+    </section>
+
+    <section id="teaser" class="panel" hidden>
+      <div class="rings" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <h2>Memory Box</h2>
+      <p class="slow">The rings open slowly. Nothing inside them is a memory yet.</p>
+      <blockquote>
+        <p>VIP members, I am J. Robert Manuel, captain of USS-NIMITZ-FURY. This is a written introduction, not a recording of me. Welcome aboard. The Memory Box stays quiet until you choose a memory.</p>
+      </blockquote>
+      <form id="ask">
+        <p>Would a concentric, three-dimensional space help you revisit memories you chose to collect? Nothing is shown until you say yes.</p>
+        <button type="button" id="yes">Yes, show the rings</button>
+        <button type="button" id="no">Not now</button>
+      </form>
+      <p id="answer" hidden></p>
+    </section>
+
+    <section id="nav" class="panel" hidden>
+      <h2>Basic navigation</h2>
+      <p>Three places. No automation runs until you open one.</p>
+      <nav class="nav">
+        <a href="bridge.html">Bridge</a>
+        <a href="#teaser" id="back-box">Memory Box</a>
+        <span>Secret Room · iOS app only</span>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    const ageBox = document.querySelector("#age-box");
+    const ageNext = document.querySelector("#age-next");
+    const age = document.querySelector("#age");
+    const login = document.querySelector("#login");
+    const teaser = document.querySelector("#teaser");
+    const nav = document.querySelector("#nav");
+    const answer = document.querySelector("#answer");
+
+    ageBox.addEventListener("change", () => {
+      ageNext.disabled = !ageBox.checked;
+    });
+    ageNext.addEventListener("click", () => {
+      if (!ageBox.checked) return;
+      age.hidden = true;
+      login.hidden = false;
+    });
+    document.querySelector("#login-next").addEventListener("click", () => {
+      login.hidden = true;
+      teaser.hidden = false;
+    });
+    function choose(yes) {
+      answer.hidden = false;
+      answer.textContent = yes
+        ? "You said yes. The rings stay empty until a memory you asked to keep is placed here."
+        : "You said not now. No memory is shown.";
+      nav.hidden = false;
+    }
+    document.querySelector("#yes").addEventListener("click", () => choose(true));
+    document.querySelector("#no").addEventListener("click", () => choose(false));
+    document.querySelector("#back-box").addEventListener("click", (event) => {
+      event.preventDefault();
+      teaser.hidden = false;
+      teaser.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

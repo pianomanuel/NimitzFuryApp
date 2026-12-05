@@ -15,6 +15,9 @@ struct BridgeView: View {
                 FuryTheme.black.ignoresSafeArea()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
+                        SlantedBridgeDeck()
+                            .padding(.horizontal)
+
                         // Ship status chips
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 8) {
