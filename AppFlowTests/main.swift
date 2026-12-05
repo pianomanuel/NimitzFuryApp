@@ -190,7 +190,7 @@ if let e = fm.enumerator(atPath: root) {
         let full = (root as NSString).appendingPathComponent(p)
         var isDir: ObjCBool = false
         guard fm.fileExists(atPath: full, isDirectory: &isDir), !isDir.boolValue else { continue }
-        if p.hasSuffix(".swift") || p.hasSuffix(".md") || p.hasSuffix(".entitlements") || p.hasSuffix(".plist") || p.hasSuffix(".pbxproj") || p.hasSuffix(".json") {
+        if p.hasSuffix(".swift") || p.hasSuffix(".md") || p.hasSuffix(".html") || p.hasSuffix(".css") || p.hasSuffix(".entitlements") || p.hasSuffix(".plist") || p.hasSuffix(".pbxproj") || p.hasSuffix(".json") {
             if let d = fm.contents(atPath: full), String(data: d, encoding: .utf8) == nil {
                 badFiles.append(p)
             }
