@@ -8,8 +8,8 @@ struct MemoryBoxTeaser: View {
     var body: some View {
         ZStack {
             FuryTheme.black.ignoresSafeArea()
-            VStack(spacing: 22) {
-                Spacer()
+            ScrollView {
+                VStack(spacing: 22) {
                 ZStack {
                     ForEach(0..<3, id: \.self) { index in
                         Circle()
@@ -44,11 +44,13 @@ struct MemoryBoxTeaser: View {
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 28)
 
-                Button("Yes, show the rings") { onChoose(true) }
-                    .buttonStyle(GoldButtonStyle())
-                Button("Not now") { onChoose(false) }
-                    .foregroundColor(FuryTheme.gold)
-                Spacer()
+                    Button("Yes, show the rings") { onChoose(true) }
+                        .buttonStyle(GoldButtonStyle())
+                    Button("Not now") { onChoose(false) }
+                        .foregroundColor(FuryTheme.gold)
+                        .padding(.bottom, 28)
+                }
+                .padding(.top, 24)
             }
         }
         .onAppear { revealed = true }

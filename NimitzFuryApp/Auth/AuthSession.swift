@@ -7,6 +7,9 @@ import Foundation
 final class AuthSession: ObservableObject {
     @Published var isSignedIn = false
     @Published var displayName = "Robert"
+    /// Cleared on sign-out so the next sign-in walks the gates again.
+    @Published var ofAge = false
+    @Published var memoryAnswer: Bool?
     @Published var showBridge = false
 
     func signInDemo(name: String) {
@@ -16,6 +19,9 @@ final class AuthSession: ObservableObject {
 
     func signOut() {
         isSignedIn = false
+        ofAge = false
+        memoryAnswer = nil
+        showBridge = false
     }
 }
 
