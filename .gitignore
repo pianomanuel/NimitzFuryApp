@@ -16,6 +16,7 @@ build/
 *.ipa
 *.dSYM.zip
 *.dSYM
+xcodebuild.log
 
 # Swift Package Manager
 .build/

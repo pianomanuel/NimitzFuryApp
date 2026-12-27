@@ -1,5 +1,6 @@
 import AuthenticationServices
 import SwiftUI
+import UIKit
 
 /// Login: Google/Apple only. No password field anywhere.
 struct LoginView: View {

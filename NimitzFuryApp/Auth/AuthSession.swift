@@ -1,6 +1,7 @@
 import AuthenticationServices
 import Combine
 import Foundation
+import UIKit
 
 /// Demo auth session. Apple uses the real ASAuthorizationAppleIDButton flow;
 /// Google is a clearly-marked mock. No password field anywhere — Google/Apple only.

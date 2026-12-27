@@ -1,7 +1,27 @@
 # NimitzFuryApp — native iOS app (SwiftUI)
 
 Black-and-gold starship app: **Login → Bridge → TTS Secret Room**.
-Local-only build; nothing has been pushed to GitHub.
+
+## Continuous integration
+
+GitHub Actions builds the app on every push and pull request using a
+macOS runner (`.github/workflows/ios-build.yml`). The job runs an
+unsigned Debug build for the generic iOS Simulator destination, so no
+local MacBook or signing team is required to verify that the project
+compiles.
+
+```bash
+xcodebuild \
+  -project NimitzFuryApp.xcodeproj \
+  -scheme NimitzFuryApp \
+  -configuration Debug \
+  -destination 'generic/platform=iOS Simulator' \
+  CODE_SIGNING_ALLOWED=NO \
+  CODE_SIGNING_REQUIRED=NO \
+  CODE_SIGN_IDENTITY="" \
+  CODE_SIGN_ENTITLEMENTS="" \
+  build
+```
 
 ## Open and build (on the Mac)
 

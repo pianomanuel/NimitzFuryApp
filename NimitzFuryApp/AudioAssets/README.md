@@ -43,6 +43,8 @@ MP3s are present here.
 
 ## Local only — never commit these files
 
-Private: these recordings are adult 18+ NSFW material. They are NOT in
-any repo — keep them local and never commit them to a shared repository.
-A `.gitignore` at the project root excludes `AudioAssets/*.mp3`.
+These recordings are private and stay on the local machine. They are not
+in any repo — keep them local and never commit them to a shared
+repository. A `.gitignore` at the project root excludes
+`AudioAssets/*.mp3`. The public CI build uses silent placeholder audio
+when the MP3s are absent.
