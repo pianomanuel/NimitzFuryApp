@@ -1,7 +1,27 @@
 # NimitzFuryApp — native iOS app (SwiftUI)
 
 Black-and-gold starship app: **Login → Bridge → TTS Secret Room**.
-Local-only build; nothing has been pushed to GitHub.
+
+## GitHub Actions build
+
+Pushes and pull requests run [`.github/workflows/ios-build.yml`](.github/workflows/ios-build.yml)
+on GitHub's `macos-latest` runner. The job builds the **NimitzFuryApp** scheme
+for a generic iOS Simulator with code signing disabled, so the app can be
+compiled without a local Mac or an Apple Developer team.
+
+The same unsigned build can be run on a Mac with:
+
+```bash
+xcodebuild \
+  -project NimitzFuryApp.xcodeproj \
+  -scheme NimitzFuryApp \
+  -configuration Debug \
+  -destination 'generic/platform=iOS Simulator' \
+  CODE_SIGNING_ALLOWED=NO \
+  CODE_SIGNING_REQUIRED=NO \
+  CODE_SIGN_IDENTITY="" \
+  build
+```
 
 ## Open and build (on the Mac)
 
@@ -13,10 +33,6 @@ Local-only build; nothing has been pushed to GitHub.
    (entitlement `com.apple.developer.applesignin` is declared in
    `NimitzFuryApp/NimitzFuryApp.entitlements`).
 5. Build & run (⌘R).
-
-> Written on Linux without Xcode — the Swift was written carefully against
-> the iOS 17 SDK but has not been compiled. Expect to fix small issues on
-> first build; the project structure, target, and phases are standard.
 
 ## App flow
 
@@ -52,7 +68,8 @@ Local-only build; nothing has been pushed to GitHub.
 
 ```
 NimitzFuryApp/
-├── NimitzFuryApp.xcodeproj/      # Xcode project (iOS 17, SwiftUI lifecycle)
+├── .github/workflows/ios-build.yml  # unsigned iOS Simulator CI build
+├── NimitzFuryApp.xcodeproj/         # Xcode project (iOS 17, SwiftUI lifecycle)
 └── NimitzFuryApp/
     ├── NimitzFuryApp.swift        # @main entry
     ├── ContentView.swift           # Login → Bridge flow switch
