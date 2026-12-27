@@ -5,19 +5,24 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Push and pull_request both fire for a PR branch. Free macOS runners
+# allow only one concurrent job, so serialize builds of the same commit
+# instead of leaving the second job queued until GitHub cancels it.
 concurrency:
-  group: ios-build-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ios-build-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
 
 jobs:
   build:
     name: Unsigned iOS Simulator build
     runs-on: macos-latest
     timeout-minutes: 45
+    permissions:
+      contents: read
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Select Xcode
         run: |

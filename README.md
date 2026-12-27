@@ -34,9 +34,8 @@ xcodebuild \
    `NimitzFuryApp/NimitzFuryApp.entitlements`).
 5. Build & run (⌘R).
 
-> Written on Linux without Xcode — the Swift was written carefully against
-> the iOS 17 SDK but has not been compiled. Expect to fix small issues on
-> first build; the project structure, target, and phases are standard.
+> GitHub Actions compiles this project on a macOS runner with Xcode.
+> Device signing still needs a Development Team on a Mac.
 
 ## App flow
 
