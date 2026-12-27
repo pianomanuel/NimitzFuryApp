@@ -4,11 +4,11 @@ Black-and-gold starship app: **Login → Bridge → TTS Secret Room**.
 
 ## Continuous integration
 
-GitHub Actions builds the app on every push and pull request using a
-macOS runner (`.github/workflows/ios-build.yml`). The job runs an
-unsigned Debug build for the generic iOS Simulator destination, so no
-local MacBook or signing team is required to verify that the project
-compiles.
+GitHub Actions builds the app on pull requests, on pushes to `main`,
+and on manual `workflow_dispatch`, using a macOS runner
+(`.github/workflows/ios-build.yml`). The job runs an unsigned Debug
+build for the generic iOS Simulator destination, so no local MacBook
+or signing team is required to verify that the project compiles.
 
 ```bash
 xcodebuild \

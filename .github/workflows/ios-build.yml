@@ -2,14 +2,15 @@ name: iOS Build
 
 on:
   push:
+    branches:
+      - main
   pull_request:
   workflow_dispatch:
 
-# Push and pull_request both fire for a PR branch. Free macOS runners
-# allow only one concurrent job, so serialize builds of the same commit
-# instead of leaving the second job queued until GitHub cancels it.
+# Free GitHub macOS runners allow one concurrent job. Keep a single
+# in-flight build so a second queued job is not cancelled after 15 minutes.
 concurrency:
-  group: ios-build-${{ github.event.pull_request.head.sha || github.sha }}
+  group: ios-build-macos
   cancel-in-progress: false
 
 jobs:
