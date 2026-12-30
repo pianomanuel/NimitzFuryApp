@@ -32,7 +32,7 @@
 		NF0000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/ContentView.swift; sourceTree = "<group>"; };
 		NF0000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/FuryTheme.swift; sourceTree = "<group>"; };
 		NF0000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = NimitzFuryApp/Info.plist; sourceTree = "<group>"; };
-		NF0000000000000000000005 = {isa = PBXFileReference; path = NimitzFuryApp/NimitzFuryApp.entitlements; sourceTree = "<group>"; };
+		NF0000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NimitzFuryApp/NimitzFuryApp.entitlements; sourceTree = "<group>"; };
 		NF0000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Models/ShipContent.swift; sourceTree = "<group>"; };
 		NF0000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Auth/AuthSession.swift; sourceTree = "<group>"; };
 		NF0000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Views/LoginView.swift; sourceTree = "<group>"; };
@@ -96,6 +96,9 @@
 				NF000000000000000000000C,
 				NF000000000000000000000D
 			); name = NimitzFuryApp; sourceTree = "<group>"; };
+		NF0000000000000000000023 = {isa = PBXGroup; children = (
+				NF0000000000000000000010
+			); name = Products; sourceTree = "<group>"; };
 		NF0000000000000000000024 = {isa = PBXGroup; children = (
 				NF0000000000000000000022,
 				NF0000000000000000000023

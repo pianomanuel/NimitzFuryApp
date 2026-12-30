@@ -197,7 +197,9 @@ if let e = fm.enumerator(atPath: root) {
         } else if p.hasPrefix("NimitzFuryApp/AudioAssets/") && p.hasSuffix(".mp3") {
             // Bundled Secret Room recordings: local-only, never committed.
             continue
-        } else if !(p.hasSuffix(".gitignore") || p.hasSuffix(".DS_Store")) {
+        } else if !(p.hasSuffix(".gitignore") || p.hasSuffix(".DS_Store")
+                    || p.hasSuffix(".yml") || p.hasSuffix(".yaml")
+                    || p.hasSuffix(".xcscheme")) {
             // flag anything that isn't a known text type
             badFiles.append(p + " (non-text type)")
         }
