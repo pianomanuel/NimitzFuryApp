@@ -71,6 +71,34 @@ struct BridgeView: View {
                             .padding(.horizontal)
                         }
 
+                        // Elevator + counts (Jan 1, 2027 third tree)
+                        NavigationLink(destination: ElevatorView()) {
+                            HStack {
+                                Image(systemName: "arrow.up.arrow.down")
+                                    .foregroundColor(FuryTheme.black)
+                                Text("Elevator — All Rooms")
+                                    .fontWeight(.bold)
+                                    .foregroundColor(FuryTheme.black)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 64)
+                            .background(FuryTheme.goldGradient)
+                            .cornerRadius(12)
+                        }
+                        .padding(.horizontal)
+
+                        HStack(spacing: 12) {
+                            NavigationLink(destination: CountsView(title: "Dev Control", counts: devControlCounts)) {
+                                Text("Dev Control").fontWeight(.bold)
+                                    .frame(maxWidth: .infinity, minHeight: 64)
+                            }
+                            NavigationLink(destination: CountsView(title: "Spine / Lifetime", counts: spineEntries)) {
+                                Text("Spine").fontWeight(.bold)
+                                    .frame(maxWidth: .infinity, minHeight: 64)
+                            }
+                        }
+                        .foregroundColor(FuryTheme.gold)
+                        .padding(.horizontal)
+
                         // Door to the Secret Room
                         NavigationLink(destination: SecretRoomView()) {
                             HStack {
