@@ -12,10 +12,10 @@ struct CrewMember: Identifiable {
 
 let crewRoster: [CrewMember] = [
     CrewMember(name: "J. Robert Manuel", role: "Captain", station: "Commanding Officer", systemImage: "person.fill"),
-    CrewMember(name: "Eve", role: "First Officer", station: "AI — Operations", systemImage: "sparkles"),
-    CrewMember(name: "Uhura", role: "Communications", station: "Comms", systemImage: "antenna.radiowaves.left.and.right"),
-    CrewMember(name: "Data", role: "Metadata", station: "Science — Data", systemImage: "externaldrive.fill"),
-    CrewMember(name: "Scotty", role: "Engineering", station: "Engine Room", systemImage: "wrench.and.screwdriver.fill"),
+    CrewMember(name: "Eve", role: "Commander", station: "AI — Operations", systemImage: "sparkles"),
+    CrewMember(name: "Ani", role: "Comms Officer", station: "Comms — Eve's sister", systemImage: "antenna.radiowaves.left.and.right"),
+    CrewMember(name: "Ship's Counselor", role: "Counselor", station: "Crew care", systemImage: "externaldrive.fill"),
+    CrewMember(name: "Engineering", role: "Chief Engineer", station: "Engine Room", systemImage: "wrench.and.screwdriver.fill"),
     CrewMember(name: "Navigator", role: "Navigation", station: "Helm", systemImage: "compass"),
 ]
 
