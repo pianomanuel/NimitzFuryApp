@@ -30,6 +30,7 @@
 		NF0000000000000000000045 = {isa = PBXBuildFile; fileRef = NF0000000000000000000041; };
 		NF0000000000000000000046 = {isa = PBXBuildFile; fileRef = NF0000000000000000000042; };
 		NF0000000000000000000047 = {isa = PBXBuildFile; fileRef = NF0000000000000000000043; };
+		NF0000000000000000000048 = {isa = PBXBuildFile; fileRef = NF0000000000000000000049; };
 /* End PBXBuildFile section */
 /* Begin PBXFileReference section */
 		NF0000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/NimitzFuryApp.swift; sourceTree = "<group>"; };
@@ -59,6 +60,7 @@
 		NF0000000000000000000041 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Views/ElevatorView.swift; sourceTree = "<group>"; };
 		NF0000000000000000000042 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Views/CountsView.swift; sourceTree = "<group>"; };
 		NF0000000000000000000043 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Views/LearnerView.swift; sourceTree = "<group>"; };
+		NF0000000000000000000049 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimitzFuryApp/Views/FlyInView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 /* Begin PBXFrameworksBuildPhase section */
 		NF0000000000000000000026 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
@@ -80,7 +82,8 @@
 				NF000000000000000000000A,
 				NF0000000000000000000041,
 				NF0000000000000000000042,
-				NF0000000000000000000043
+				NF0000000000000000000043,
+				NF0000000000000000000049
 			); name = Views; sourceTree = "<group>"; };
 		NF0000000000000000000021 = {isa = PBXGroup; children = (
 				NF000000000000000000000B
@@ -157,7 +160,8 @@
 				NF0000000000000000000044,
 				NF0000000000000000000045,
 				NF0000000000000000000046,
-				NF0000000000000000000047
+				NF0000000000000000000047,
+				NF0000000000000000000048
 		); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 /* Begin XCBuildConfiguration section */
